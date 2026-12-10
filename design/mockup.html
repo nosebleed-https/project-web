@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Макет сайта «Плейтест»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&amp;display=swap">
+<style>
+﻿:root{color-scheme:light;--ink:#13151d;--dark:#101219;--lime:#d8ff58;--paper:#f6f7f0;--muted:#505460;font-family:Montserrat,system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);line-height:1.55}
+.wrap{width:min(100% - 2rem,1160px);margin-inline:auto}
+a{color:inherit;text-underline-offset:.2em}
+button,input,select{font:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #7366ff;outline-offset:4px}
+h1,h2,h3,.cover-title,p{margin:0}
+h1,h2,h3,.cover-title{line-height:.98;letter-spacing:-.055em;font-weight:850}
+h1,.cover-title{font-size:clamp(2.65rem,8vw,7.3rem);max-width:11ch}
+h1 em,.cover-title em{color:var(--lime);font-style:normal}
+h2{font-size:clamp(2.4rem,5vw,4.4rem);margin-bottom:1.5rem}
+h3{font-size:clamp(1.55rem,3vw,2.1rem)}
+.hero{background:#0e1426;color:white;position:relative;isolation:isolate;overflow:clip}
+.hero-art{position:absolute;inset:0;z-index:-1;background:#0b1020 url('../tram.jpg') 64% center /cover no-repeat}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff38;position:relative;gap:1rem}
+.brand{text-decoration:none;font-weight:900;letter-spacing:-.05em;white-space:nowrap;font-size:1.4rem}
+.brand span{color:var(--lime);font-size:.85em;margin-right:.25em}
+.navigation{display:none;position:absolute;z-index:2;top:calc(100% + .4rem);right:0;width:min(18rem,100%);background:var(--dark);padding:1rem;border:1px solid #ffffff38}
+.navigation.open{display:grid;gap:.85rem}
+.navigation a{text-decoration:none;font-weight:650}
+.navigation a:hover,.navigation summary:hover{color:var(--lime)}
+.dropdown{display:grid;gap:.65rem;padding:.7rem 0 0 1rem}
+.menu-toggle,.slider button{background:transparent;color:inherit;border:1px solid currentColor;padding:.45rem .75rem}
+.hero-content{padding-block:clamp(4rem,10vw,8rem) 2.7rem}
+.eyebrow{font-weight:800;text-transform:uppercase;letter-spacing:.11em;font-size:.88rem;margin-bottom:.75rem}
+.hero .eyebrow,.dark .eyebrow{color:var(--lime)}
+.intro{max-width:37ch;margin-top:1.35rem;font-size:1.15rem;color:#eff2f8}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.6rem}
+.button{display:inline-flex;justify-content:center;align-items:center;background:var(--lime);color:var(--ink);padding:.8rem 1.15rem;border:1px solid var(--lime);text-decoration:none;font-weight:800;min-height:46px;cursor:pointer}
+.button:hover{background:#f1ffb7}
+.button.secondary{color:white;background:#10121975;border-color:#fff8}
+.button.secondary:hover{background:#303544}
+.hero-bottom{display:flex;flex-wrap:wrap;gap:.7rem 2rem;border-top:1px solid #ffffff38;padding-block:1rem;color:#e3e7ef}
+.section{padding-block:clamp(3.5rem,7vw,6.6rem)}
+section[id]{scroll-margin-top:1rem}
+.games,.three{display:grid;gap:1rem}
+.game{background:white;border:1px solid #dfe1d7;display:flex;flex-direction:column;overflow:hidden}
+.art{min-height:180px;background-position:center;background-size:cover}
+.game-copy,.role{padding:1.4rem}
+.game-copy{display:grid;align-content:center;gap:.65rem}
+.game-copy .eyebrow{margin-bottom:0;color:#3e5061}
+.game-copy a{font-weight:800;justify-self:start}
+.dark,footer{background:var(--dark);color:white}
+.dark p:not(.eyebrow){color:#d8dce6}
+.schedule article{border-top:1px solid #ffffff60;padding:1rem 0}
+.schedule h3,.role h3,.slide h3{margin-bottom:.65rem}
+.role{border:1px solid #d8dcd1;background:white;display:flex;flex-direction:column;align-items:start}
+.role p{margin-bottom:1.2rem}
+.role .button{margin-top:auto}
+.notes{background:#e8efd9}
+.slider{padding:1.5rem;background:white;border-left:5px solid #718a28;display:flex;flex-direction:column;gap:1rem}
+.slider-controls{display:flex;align-items:center;gap:.7rem;white-space:nowrap}
+.slider button{font-size:1.5rem;line-height:1;min-width:44px;min-height:44px}
+.slider button:hover{background:var(--lime)}
+.faq details{border-top:1px solid #d8dcd1;padding:1rem 0}
+.faq details:last-child{border-bottom:1px solid #d8dcd1}
+.faq summary{font-weight:750}
+.faq p{margin-top:.65rem;color:var(--muted)}
+.signup{display:grid;gap:2rem}
+form{display:grid;gap:.85rem}
+label{display:grid;gap:.3rem;font-weight:700}
+input,select{width:100%;min-height:46px;border:1px solid #9298a8;background:#1f2330;color:white;border-radius:0;padding:.6rem}
+select{appearance:none;padding-right:2.5rem;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+#status:empty{display:none}
+footer .wrap{border-top:1px solid #ffffff38;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.65rem;padding-block:1.4rem}
+footer p{color:#d8dce6}
+.desktop .menu-toggle{display:none}
+.desktop .navigation, .desktop .navigation.open{display:flex;align-items:center;gap:1.5rem;position:static;width:auto;background:none;border:0;padding:0}
+.desktop .navigation details{position:relative}
+.desktop .dropdown{position:absolute;top:100%;left:0;min-width:10rem;padding:1rem;background:var(--dark);border:1px solid #ffffff38}
+.desktop .nav-cta{color:var(--lime)}
+.desktop .games, .desktop .signup{grid-template-columns:repeat(2,minmax(0,1fr))}
+.desktop .game:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.4fr 1fr}
+.desktop .game:first-child .art{min-height:310px}
+.desktop .three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.desktop .slider{flex-direction:row;align-items:center;justify-content:space-between}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Витрина игр */
+.section-intro{max-width:60ch;color:var(--muted);margin:-.55rem 0 1.4rem}
+.filters{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.4rem}
+.filters button{min-height:44px;padding:.45rem .8rem;border:1px solid #cbd0c2;border-radius:4px;background:white;color:var(--ink);font-weight:700}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--lime)}
+.game{border-radius:8px;box-shadow:0 10px 24px #151b2210}
+.game-media{position:relative;min-width:0;background:#192030}
+.game img.art{display:block;width:100%;height:100%;min-height:190px;max-height:250px;object-fit:cover}
+.game-duration{position:absolute;top:.75rem;right:.75rem;padding:.25rem .55rem;border-radius:4px;background:#101219;color:#fff;font-size:.88rem;font-weight:700}
+.game-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:.85rem;padding:clamp(1.15rem,3vw,2rem)}
+.game-copy h3{line-height:1.08}
+.game-details{width:100%;padding-top:.65rem;border-top:1px solid #dfe1d7}
+.game-details summary{font-weight:750}
+.game-details p{margin-top:.65rem;color:var(--muted)}
+.game-copy .button{margin-top:auto}
+.games.filtered{grid-template-columns:1fr}
+.hero-bottom a{text-decoration:none}
+.hero-bottom a:hover{text-decoration:underline}
+.schedule article{padding:1.2rem;border:1px solid #ffffff36;border-radius:6px;background:#1a1e2a}
+.role{border-radius:6px}
+.signup form{background:#1a1e2a;border:1px solid #ffffff36;padding:clamp(1rem,3vw,2rem);border-radius:8px}
+.selection{padding:.75rem;border-left:3px solid var(--lime);background:#262c39}
+.desktop .game:first-child, .desktop .games.filtered .game{display:grid;grid-template-columns:1.05fr 1fr}
+.desktop .game:first-child img.art, .desktop .games.filtered img.art{position:absolute;inset:0;max-height:none;min-height:0}
+
+
+
+.button:disabled{opacity:.65;cursor:wait}
+.hero-art video,.hero-art::after{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.hero-art video{object-fit:cover;object-position:64% center}
+.hero-art::after{
+  content:"";
+  background:linear-gradient(90deg,#0b1020ed,#0b1020b8 40%,#0b102033 84%),linear-gradient(0deg,#0b1020,transparent 40%);
+}
+.hero-bottom{align-items:center}
+.video-toggle{
+  min-height:44px;
+  padding:.25rem .65rem;
+  color:inherit;
+  background:#101219;
+  border:1px solid #fff8;
+}
+.desktop .video-toggle{margin-left:auto}
+
+
+.merch-intro{max-width:58ch;margin-bottom:1.35rem;color:#d8dce6}
+.merch-calculator{gap:0;overflow:hidden;border:1px solid #ffffff36;border-radius:8px;background:#1a1e2a}
+.merch-controls{display:grid;align-content:start;gap:1rem;padding:clamp(1rem,3vw,2rem)}
+.merch-controls label{min-width:0}
+.merch-controls input[aria-invalid="true"]{border-color:#ffb5a8}
+.merch-controls .merch-checkbox{display:flex;align-items:center;gap:.65rem;min-height:44px}
+.merch-checkbox input{flex:0 0 auto;width:1.2rem;min-height:1.2rem;accent-color:var(--lime)}
+.merch-result{display:grid;align-content:center;gap:.3rem;min-height:10rem;padding:clamp(1rem,3vw,2rem);background:var(--lime);color:var(--ink)}
+.merch-result strong{font-size:clamp(1.7rem,5vw,3rem);line-height:1.1;overflow-wrap:anywhere}
+#merch-detail{min-height:1.5em}
+.desktop .merch-calculator{grid-template-columns:1.5fr 1fr}
+.desktop .merch-controls{grid-template-columns:minmax(0,1fr) 8rem}
+.desktop .merch-option{grid-column:1/-1}
+
+
+body{background:#e5e9dd}
+.design-page{padding:clamp(1rem,3vw,2rem)}
+.design-title{font-size:clamp(1.8rem,5vw,3rem);max-width:none;margin-bottom:1.75rem}
+.design-boards{display:flex;flex-wrap:wrap;align-items:flex-start;gap:2rem}
+.sheet{max-width:100%;min-width:0}
+.sheet.desktop{width:1280px}
+.sheet.mobile{width:390px}
+.sheet-label{margin:.8rem 0;font-size:1.2rem;letter-spacing:normal}
+.desktop .board{overflow:auto}
+.desktop .board > div{width:1280px}
+.board{background:var(--paper);box-shadow:0 6px 30px #13151d1c}
+.menu-sample{min-height:17rem;background:var(--dark);color:white}
+</style>
+</head>
+<body>
+<div class="design-page">
+<h1 class="design-title">Макет сайта «Плейтест»</h1>
+<div class="design-boards">
+<section class="sheet desktop">
+  <h2 class="sheet-label">Компьютер · 1280 px</h2>
+  <div class="board"><div inert>
+<header class="hero" id="desk-top">
+  <div class="hero-art" aria-hidden="true">
+    
+  </div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Основное меню">
+      <a class="brand" href="#desk-top"><span>▶</span> ПЛЕЙТЕСТ</a>
+      <button class="menu-toggle" type="button" aria-controls="desk-navigation" aria-expanded="false">Меню</button>
+      <div class="navigation" id="desk-navigation">
+        <a href="#desk-games">Игры</a>
+        <a href="#desk-merch">Мерч</a>
+        <details><summary>Фестиваль</summary><div class="dropdown"><a href="#desk-program">Программа</a><a href="#desk-roles">Участие</a><a href="#desk-faq">Вопросы</a></div></details>
+        <a class="nav-cta" href="#desk-signup">Записаться</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">Фестиваль инди-игр · учебный проект</p>
+      <p class="cover-title">Игры, в которые ещё никто <em>не играл</em></p>
+      <p class="intro">Попробуй демки с необычными механиками, познакомься с авторами и расскажи им, что зацепило.</p>
+      <div class="actions"><a class="button" href="#desk-signup">Записаться на плейтест</a><a class="button secondary" href="#desk-games">Смотреть игры</a></div>
+    </div>
+    <div class="hero-bottom"><a href="#desk-games">3 демоверсии</a><a href="#desk-program">Программа с 12:00</a><a href="#desk-roles">3 способа участия</a><button type="button" class="video-toggle">Поставить видео на паузу</button></div>
+  </div>
+</header>
+<div>
+  <section class="wrap section" id="desk-games">
+    <p class="eyebrow">Демозона</p>
+    <h2>Выбери свою игру</h2>
+    <p class="section-intro">Три демоверсии на один вечер. Сравни жанры, посмотри, что можно сделать в каждой игре, и выбери, с чего начать.</p>
+    <div class="filters" role="group" aria-label="Фильтр по жанру">
+      <button type="button" data-filter="all" aria-pressed="true">Все игры</button>
+      <button type="button" data-filter="puzzle" aria-pressed="false">Головоломки</button>
+      <button type="button" data-filter="adventure" aria-pressed="false">Приключения</button>
+      <button type="button" data-filter="story" aria-pressed="false">Истории</button>
+    </div>
+    <div class="games">
+      <article class="game" data-genre="puzzle">
+        <div class="game-media">
+          <img class="art orbit" src="../orbit.jpg" alt="Земля в иллюминаторе станции «Заря-7»" loading="lazy">
+        </div>
+        <div class="game-copy">
+          <p class="eyebrow">Научная фантастика · головоломка</p>
+          <h3>Маяк на орбите</h3>
+          <p>Космонавт Саша прибывает на аварийную станцию «Заря-7». Обломки сходят с орбиты, и только радар станции может предсказать, где они упадут. Саша должен предупредить Землю до того, как закроется окно эвакуации. В кармане он носит фотографию семьи.</p>
+          <details class="game-details">
+            <summary>Как играется демо</summary>
+            <p>Пройди восемь задач по отсекам станции. Переключи питание, восстанови охлаждение радара и настрой приёмник, чтобы отличить живой сигнал от архивной записи.</p>
+            <p>После расчёта траектории реши, как передать прогноз на Землю. От этого зависит, успеет ли Саша к шаттлу.</p>
+          </details>
+          <a class="button" href="#desk-signup" data-game="Маяк на орбите">Записаться на демо</a>
+        </div>
+      </article>
+      <article class="game" data-genre="adventure">
+        <div class="game-media">
+          <img class="art moss" src="../moss.jpg" alt="Робот с лицом на экране в насосном отсеке" loading="lazy">
+          <span class="game-duration">10 миссий</span>
+        </div>
+        <div class="game-copy">
+          <p class="eyebrow">Приключение · головоломка</p>
+          <h3>Мох и мотор</h3>
+          <p>Маленький ремонтный робот возвращает к жизни заброшенную теплицу. Начни с насосной и доберись до её сердца через затопленные отсеки, подвесные грядки и закрытые шлюзы.</p>
+          <details class="game-details">
+            <summary>Как играется демо</summary>
+            <p>Меняй шасси на верстаке, следи за зарядом и подбирай путь под препятствия. Магнитное шасси держится на направляющих, а в поздних миссиях придётся рассчитывать порядок действий.</p>
+            <p>Миссии открываются по очереди. После прохождения можно начать следующую или переиграть текущую ради трёх ростков.</p>
+          </details>
+          <a class="button" href="#desk-signup" data-game="Мох и мотор">Записаться на демо</a>
+        </div>
+      </article>
+      <article class="game" data-genre="story">
+        <div class="game-media">
+          <img class="art tram" src="../tram.jpg" alt="Трамвай с включёнными фарами в ночном депо" loading="lazy">
+        </div>
+        <div class="game-copy">
+          <p class="eyebrow">Сюжетный хоррор · от первого лица</p>
+          <h3>Последний трамвай</h3>
+          <p>Ночью в депо ты запускаешь старый трамвай и находишь в вагоне мокрый билет со своим именем. Кондуктор говорит, что рейс до Сормовской отменили, а за окном уже появляются остановки, которых здесь быть не должно.</p>
+          <details class="game-details">
+            <summary>Как играется демо</summary>
+            <p>Сверь билет с маршрутным листом, поговори с пассажирами и выйди на Архивной за ведомостью рейса. На Северной ревизор проверит, что тебе удалось узнать.</p>
+            <p>Когда свет гаснет, присмотрись к заднему сиденью. Записи в архиве и голос по вагонной связи помогут понять, что случилось с рейсом.</p>
+          </details>
+          <a class="button" href="#desk-signup" data-game="Последний трамвай">Записаться на демо</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="dark" id="desk-program"><div class="wrap section">
+    <h2>Программа</h2>
+    <div class="three schedule">
+      <article><p class="eyebrow">12:00</p><h3>Свободная игра</h3><p>Начни с любой демоверсии и попробуй разные жанры.</p></article>
+      <article><p class="eyebrow">14:00</p><h3>Встреча с авторами</h3><p>Узнай, откуда взялись игровые механики и как они менялись.</p></article>
+      <article><p class="eyebrow">16:00</p><h3>Разбор прототипов</h3><p>Обсуди с командами, какие моменты сработали и где игрок теряется.</p></article>
+    </div>
+  </div></section>
+  <section class="wrap section" id="desk-roles">
+    <h2>Как участвовать</h2>
+    <div class="three">
+      <article class="role"><h3>Игрок</h3><p>Выбери демку и поделись впечатлениями с её авторами.</p><a class="button" href="#desk-signup" data-role="player">Записаться</a></article>
+      <article class="role"><h3>Разработчик</h3><p>Покажи свой прототип и посмотри, как с ним справляются игроки.</p><a class="button" href="#desk-signup" data-role="developer">Подать игру</a></article>
+      <article class="role"><h3>Волонтёр</h3><p>Помоги посетителям найти демки и сориентироваться в программе.</p><a class="button" href="#desk-signup" data-role="volunteer">Присоединиться</a></article>
+    </div>
+  </section>
+  <section class="notes"><div class="wrap section">
+    <h2>Заметки разработчиков</h2>
+    <div class="slider" role="group" aria-roledescription="слайдер" aria-label="Заметки об играх">
+      <div class="slide" aria-live="polite">
+        <article><h3>Маяк на орбите</h3><p>Удалось ли тебе отличить живой сигнал от записи? Нам интересно, по какой детали ты это понял.</p></article>
+        <article hidden><h3>Мох и мотор</h3><p>Расскажи, в каком отсеке тебе впервые пришлось вернуться к верстаку и поменять шасси.</p></article>
+        <article hidden><h3>Последний трамвай</h3><p>Какой момент заставил тебя усомниться в том, что едешь обычным ночным рейсом?</p></article>
+      </div>
+      <div class="slider-controls"><button type="button" id="desk-prev" aria-label="Предыдущая заметка">‹</button><span id="desk-counter">1 / 3</span><button type="button" id="desk-next" aria-label="Следующая заметка">›</button></div>
+    </div>
+  </div></section>
+  <section class="dark" id="desk-merch" aria-labelledby="desk-merch-title"><div class="wrap section">
+    <h2 id="desk-merch-title">Калькулятор мерча</h2>
+    <p class="merch-intro">Выбери сувенир, количество и оформление. Цены для примера.</p>
+    <form class="merch-calculator" id="desk-merch-calculator">
+      <div class="merch-controls">
+        <label>Товар
+          <select name="product">
+            <option value="robot" data-price="890">Фигурка робота · 890 ₽</option>
+            <option value="tram" data-price="1290">Миниатюра трамвая · 1 290 ₽</option>
+            <option value="patch" data-price="390">Нашивка «Заря-7» · 390 ₽</option>
+            <option value="stickers" data-price="250">Стикерпак по трём играм · 250 ₽</option>
+          </select>
+        </label>
+        <label>Количество
+          <input name="quantity" type="text" inputmode="numeric" value="1" autocomplete="off" aria-describedby="desk-merch-detail">
+        </label>
+        <label class="merch-option" data-product="robot">Покраска
+          <select name="finish">
+            <option value="0">Без покраски</option>
+            <option value="330">Ручная покраска · +330 ₽ за шт.</option>
+          </select>
+        </label>
+        <label class="merch-option merch-checkbox" data-product="tram" hidden>
+          <input name="stand" type="checkbox" value="260" disabled> Подставка с рельсами · +260 ₽ за шт.
+        </label>
+        <label class="merch-option merch-checkbox" data-product="patch" hidden>
+          <input name="velcro" type="checkbox" value="90" disabled> Крепление на липучке · +90 ₽ за шт.
+        </label>
+      </div>
+      <div class="merch-result" role="status" aria-atomic="true">
+        <p>Итого</p>
+        <strong id="desk-merch-total">890 ₽</strong>
+        <p id="desk-merch-detail">890 ₽ × 1 шт.</p>
+      </div>
+    </form>
+  </div></section>
+  <section class="wrap section" id="desk-faq">
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <details><summary>Нужен ли свой ноутбук?</summary><p>По задумке фестиваля демоверсии запускаются на компьютерах в демозоне.</p></details>
+      <details><summary>Можно ли показать ранний прототип?</summary><p>Да. Достаточно короткого фрагмента, в котором уже можно попробовать основную механику.</p></details>
+      <details><summary>Куда попадает заявка?</summary><p>Это учебный сайт. Ник, роль и выбранная игра или ссылка на демо передаются организатору.</p></details>
+    </div>
+  </section>
+  <section class="dark" id="desk-signup"><div class="wrap section signup">
+    <div><p class="eyebrow">Участие</p><h2>Запишись на плейтест</h2><p>Организатор получит ник, роль и выбранную игру или ссылку на демо.</p></div>
+    <form id="desk-form" method="post"><p id="desk-selection" class="selection" aria-live="polite" hidden></p>
+      <label>Имя или ник<input name="nickname" required maxlength="50" autocomplete="nickname"></label>
+      <label>Роль<select name="role"><option value="player">Игрок</option><option value="developer">Разработчик</option><option value="volunteer">Волонтёр</option></select></label>
+      <label id="desk-game-field">Игра<select name="game"><option value="">Выберу позже</option><option>Маяк на орбите</option><option>Мох и мотор</option><option>Последний трамвай</option></select></label>
+      <label id="desk-demo-field" hidden>Ссылка на демо<input name="demo" type="url" placeholder="https://…" disabled></label>
+      <button class="button" type="submit">Отправить заявку</button>
+      <p id="desk-status" role="status"></p>
+    </form>
+  </div></section>
+</div>
+<footer><div class="wrap"><a class="brand" href="#desk-top"><span>▶</span> ПЛЕЙТЕСТ</a><p>Вымышленный фестиваль инди-игр</p></div></footer>
+  </div></div>
+  <h3 class="sheet-label">Открытое меню</h3>
+  <div class="board"><div class="menu-sample" inert><div class="wrap"><nav class="nav" aria-label="Основное меню">
+      <a class="brand" href="#desk-menu-top"><span>▶</span> ПЛЕЙТЕСТ</a>
+      <button class="menu-toggle" type="button" aria-controls="desk-menu-navigation" aria-expanded="true">Меню</button>
+      <div class="navigation open" id="desk-menu-navigation">
+        <a href="#desk-menu-games">Игры</a>
+        <a href="#desk-menu-merch">Мерч</a>
+        <details open><summary>Фестиваль</summary><div class="dropdown"><a href="#desk-menu-program">Программа</a><a href="#desk-menu-roles">Участие</a><a href="#desk-menu-faq">Вопросы</a></div></details>
+        <a class="nav-cta" href="#desk-menu-signup">Записаться</a>
+      </div>
+    </nav></div></div></div>
+</section>
+<section class="sheet mobile">
+  <h2 class="sheet-label">Смартфон · 390 px</h2>
+  <div class="board"><div inert>
+<header class="hero" id="mobile-top">
+  <div class="hero-art" aria-hidden="true">
+    
+  </div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Основное меню">
+      <a class="brand" href="#mobile-top"><span>▶</span> ПЛЕЙТЕСТ</a>
+      <button class="menu-toggle" type="button" aria-controls="mobile-navigation" aria-expanded="false">Меню</button>
+      <div class="navigation" id="mobile-navigation">
+        <a href="#mobile-games">Игры</a>
+        <a href="#mobile-merch">Мерч</a>
+        <details><summary>Фестиваль</summary><div class="dropdown"><a href="#mobile-program">Программа</a><a href="#mobile-roles">Участие</a><a href="#mobile-faq">Вопросы</a></div></details>
+        <a class="nav-cta" href="#mobile-signup">Записаться</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">Фестиваль инди-игр · учебный проект</p>
+      <p class="cover-title">Игры, в которые ещё никто <em>не играл</em></p>
+      <p class="intro">Попробуй демки с необычными механиками, познакомься с авторами и расскажи им, что зацепило.</p>
+      <div class="actions"><a class="button" href="#mobile-signup">Записаться на плейтест</a><a class="button secondary" href="#mobile-games">Смотреть игры</a></div>
+    </div>
+    <div class="hero-bottom"><a href="#mobile-games">3 демоверсии</a><a href="#mobile-program">Программа с 12:00</a><a href="#mobile-roles">3 способа участия</a><button type="button" class="video-toggle">Поставить видео на паузу</button></div>
+  </div>
+</header>
+<div>
+  <section class="wrap section" id="mobile-games">
+    <p class="eyebrow">Демозона</p>
+    <h2>Выбери свою игру</h2>
+    <p class="section-intro">Три демоверсии на один вечер. Сравни жанры, посмотри, что можно сделать в каждой игре, и выбери, с чего начать.</p>
+    <div class="filters" role="group" aria-label="Фильтр по жанру">
+      <button type="button" data-filter="all" aria-pressed="true">Все игры</button>
+      <button type="button" data-filter="puzzle" aria-pressed="false">Головоломки</button>
+      <button type="button" data-filter="adventure" aria-pressed="false">Приключения</button>
+      <button type="button" data-filter="story" aria-pressed="false">Истории</button>
+    </div>
+    <div class="games">
+      <article class="game" data-genre="puzzle">
+        <div class="game-media">
+          <img class="art orbit" src="../orbit.jpg" alt="Земля в иллюминаторе станции «Заря-7»" loading="lazy">
+        </div>
+        <div class="game-copy">
+          <p class="eyebrow">Научная фантастика · головоломка</p>
+          <h3>Маяк на орбите</h3>
+          <p>Космонавт Саша прибывает на аварийную станцию «Заря-7». Обломки сходят с орбиты, и только радар станции может предсказать, где они упадут. Саша должен предупредить Землю до того, как закроется окно эвакуации. В кармане он носит фотографию семьи.</p>
+          <details class="game-details">
+            <summary>Как играется демо</summary>
+            <p>Пройди восемь задач по отсекам станции. Переключи питание, восстанови охлаждение радара и настрой приёмник, чтобы отличить живой сигнал от архивной записи.</p>
+            <p>После расчёта траектории реши, как передать прогноз на Землю. От этого зависит, успеет ли Саша к шаттлу.</p>
+          </details>
+          <a class="button" href="#mobile-signup" data-game="Маяк на орбите">Записаться на демо</a>
+        </div>
+      </article>
+      <article class="game" data-genre="adventure">
+        <div class="game-media">
+          <img class="art moss" src="../moss.jpg" alt="Робот с лицом на экране в насосном отсеке" loading="lazy">
+          <span class="game-duration">10 миссий</span>
+        </div>
+        <div class="game-copy">
+          <p class="eyebrow">Приключение · головоломка</p>
+          <h3>Мох и мотор</h3>
+          <p>Маленький ремонтный робот возвращает к жизни заброшенную теплицу. Начни с насосной и доберись до её сердца через затопленные отсеки, подвесные грядки и закрытые шлюзы.</p>
+          <details class="game-details">
+            <summary>Как играется демо</summary>
+            <p>Меняй шасси на верстаке, следи за зарядом и подбирай путь под препятствия. Магнитное шасси держится на направляющих, а в поздних миссиях придётся рассчитывать порядок действий.</p>
+            <p>Миссии открываются по очереди. После прохождения можно начать следующую или переиграть текущую ради трёх ростков.</p>
+          </details>
+          <a class="button" href="#mobile-signup" data-game="Мох и мотор">Записаться на демо</a>
+        </div>
+      </article>
+      <article class="game" data-genre="story">
+        <div class="game-media">
+          <img class="art tram" src="../tram.jpg" alt="Трамвай с включёнными фарами в ночном депо" loading="lazy">
+        </div>
+        <div class="game-copy">
+          <p class="eyebrow">Сюжетный хоррор · от первого лица</p>
+          <h3>Последний трамвай</h3>
+          <p>Ночью в депо ты запускаешь старый трамвай и находишь в вагоне мокрый билет со своим именем. Кондуктор говорит, что рейс до Сормовской отменили, а за окном уже появляются остановки, которых здесь быть не должно.</p>
+          <details class="game-details">
+            <summary>Как играется демо</summary>
+            <p>Сверь билет с маршрутным листом, поговори с пассажирами и выйди на Архивной за ведомостью рейса. На Северной ревизор проверит, что тебе удалось узнать.</p>
+            <p>Когда свет гаснет, присмотрись к заднему сиденью. Записи в архиве и голос по вагонной связи помогут понять, что случилось с рейсом.</p>
+          </details>
+          <a class="button" href="#mobile-signup" data-game="Последний трамвай">Записаться на демо</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="dark" id="mobile-program"><div class="wrap section">
+    <h2>Программа</h2>
+    <div class="three schedule">
+      <article><p class="eyebrow">12:00</p><h3>Свободная игра</h3><p>Начни с любой демоверсии и попробуй разные жанры.</p></article>
+      <article><p class="eyebrow">14:00</p><h3>Встреча с авторами</h3><p>Узнай, откуда взялись игровые механики и как они менялись.</p></article>
+      <article><p class="eyebrow">16:00</p><h3>Разбор прототипов</h3><p>Обсуди с командами, какие моменты сработали и где игрок теряется.</p></article>
+    </div>
+  </div></section>
+  <section class="wrap section" id="mobile-roles">
+    <h2>Как участвовать</h2>
+    <div class="three">
+      <article class="role"><h3>Игрок</h3><p>Выбери демку и поделись впечатлениями с её авторами.</p><a class="button" href="#mobile-signup" data-role="player">Записаться</a></article>
+      <article class="role"><h3>Разработчик</h3><p>Покажи свой прототип и посмотри, как с ним справляются игроки.</p><a class="button" href="#mobile-signup" data-role="developer">Подать игру</a></article>
+      <article class="role"><h3>Волонтёр</h3><p>Помоги посетителям найти демки и сориентироваться в программе.</p><a class="button" href="#mobile-signup" data-role="volunteer">Присоединиться</a></article>
+    </div>
+  </section>
+  <section class="notes"><div class="wrap section">
+    <h2>Заметки разработчиков</h2>
+    <div class="slider" role="group" aria-roledescription="слайдер" aria-label="Заметки об играх">
+      <div class="slide" aria-live="polite">
+        <article><h3>Маяк на орбите</h3><p>Удалось ли тебе отличить живой сигнал от записи? Нам интересно, по какой детали ты это понял.</p></article>
+        <article hidden><h3>Мох и мотор</h3><p>Расскажи, в каком отсеке тебе впервые пришлось вернуться к верстаку и поменять шасси.</p></article>
+        <article hidden><h3>Последний трамвай</h3><p>Какой момент заставил тебя усомниться в том, что едешь обычным ночным рейсом?</p></article>
+      </div>
+      <div class="slider-controls"><button type="button" id="mobile-prev" aria-label="Предыдущая заметка">‹</button><span id="mobile-counter">1 / 3</span><button type="button" id="mobile-next" aria-label="Следующая заметка">›</button></div>
+    </div>
+  </div></section>
+  <section class="dark" id="mobile-merch" aria-labelledby="mobile-merch-title"><div class="wrap section">
+    <h2 id="mobile-merch-title">Калькулятор мерча</h2>
+    <p class="merch-intro">Выбери сувенир, количество и оформление. Цены для примера.</p>
+    <form class="merch-calculator" id="mobile-merch-calculator">
+      <div class="merch-controls">
+        <label>Товар
+          <select name="product">
+            <option value="robot" data-price="890">Фигурка робота · 890 ₽</option>
+            <option value="tram" data-price="1290">Миниатюра трамвая · 1 290 ₽</option>
+            <option value="patch" data-price="390">Нашивка «Заря-7» · 390 ₽</option>
+            <option value="stickers" data-price="250">Стикерпак по трём играм · 250 ₽</option>
+          </select>
+        </label>
+        <label>Количество
+          <input name="quantity" type="text" inputmode="numeric" value="1" autocomplete="off" aria-describedby="mobile-merch-detail">
+        </label>
+        <label class="merch-option" data-product="robot">Покраска
+          <select name="finish">
+            <option value="0">Без покраски</option>
+            <option value="330">Ручная покраска · +330 ₽ за шт.</option>
+          </select>
+        </label>
+        <label class="merch-option merch-checkbox" data-product="tram" hidden>
+          <input name="stand" type="checkbox" value="260" disabled> Подставка с рельсами · +260 ₽ за шт.
+        </label>
+        <label class="merch-option merch-checkbox" data-product="patch" hidden>
+          <input name="velcro" type="checkbox" value="90" disabled> Крепление на липучке · +90 ₽ за шт.
+        </label>
+      </div>
+      <div class="merch-result" role="status" aria-atomic="true">
+        <p>Итого</p>
+        <strong id="mobile-merch-total">890 ₽</strong>
+        <p id="mobile-merch-detail">890 ₽ × 1 шт.</p>
+      </div>
+    </form>
+  </div></section>
+  <section class="wrap section" id="mobile-faq">
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <details><summary>Нужен ли свой ноутбук?</summary><p>По задумке фестиваля демоверсии запускаются на компьютерах в демозоне.</p></details>
+      <details><summary>Можно ли показать ранний прототип?</summary><p>Да. Достаточно короткого фрагмента, в котором уже можно попробовать основную механику.</p></details>
+      <details><summary>Куда попадает заявка?</summary><p>Это учебный сайт. Ник, роль и выбранная игра или ссылка на демо передаются организатору.</p></details>
+    </div>
+  </section>
+  <section class="dark" id="mobile-signup"><div class="wrap section signup">
+    <div><p class="eyebrow">Участие</p><h2>Запишись на плейтест</h2><p>Организатор получит ник, роль и выбранную игру или ссылку на демо.</p></div>
+    <form id="mobile-form" method="post"><p id="mobile-selection" class="selection" aria-live="polite" hidden></p>
+      <label>Имя или ник<input name="nickname" required maxlength="50" autocomplete="nickname"></label>
+      <label>Роль<select name="role"><option value="player">Игрок</option><option value="developer">Разработчик</option><option value="volunteer">Волонтёр</option></select></label>
+      <label id="mobile-game-field">Игра<select name="game"><option value="">Выберу позже</option><option>Маяк на орбите</option><option>Мох и мотор</option><option>Последний трамвай</option></select></label>
+      <label id="mobile-demo-field" hidden>Ссылка на демо<input name="demo" type="url" placeholder="https://…" disabled></label>
+      <button class="button" type="submit">Отправить заявку</button>
+      <p id="mobile-status" role="status"></p>
+    </form>
+  </div></section>
+</div>
+<footer><div class="wrap"><a class="brand" href="#mobile-top"><span>▶</span> ПЛЕЙТЕСТ</a><p>Вымышленный фестиваль инди-игр</p></div></footer>
+  </div></div>
+  <h3 class="sheet-label">Открытое меню</h3>
+  <div class="board"><div class="menu-sample" inert><div class="wrap"><nav class="nav" aria-label="Основное меню">
+      <a class="brand" href="#mobile-menu-top"><span>▶</span> ПЛЕЙТЕСТ</a>
+      <button class="menu-toggle" type="button" aria-controls="mobile-menu-navigation" aria-expanded="true">Меню</button>
+      <div class="navigation open" id="mobile-menu-navigation">
+        <a href="#mobile-menu-games">Игры</a>
+        <a href="#mobile-menu-merch">Мерч</a>
+        <details open><summary>Фестиваль</summary><div class="dropdown"><a href="#mobile-menu-program">Программа</a><a href="#mobile-menu-roles">Участие</a><a href="#mobile-menu-faq">Вопросы</a></div></details>
+        <a class="nav-cta" href="#mobile-menu-signup">Записаться</a>
+      </div>
+    </nav></div></div></div>
+</section>
+</div>
+</div>
+</body>
+</html>

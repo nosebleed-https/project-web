@@ -1,0 +1,188 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Плейтест — фестиваль инди-игр</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="hero-art" aria-hidden="true">
+    <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="tram.jpg">
+      <source src="video.mp4?v=gameplay" type="video/mp4">
+    </video>
+  </div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Основное меню">
+      <a class="brand" href="#top"><span>▶</span> ПЛЕЙТЕСТ</a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false">Меню</button>
+      <div class="navigation" id="navigation">
+        <a href="#games">Игры</a>
+        <a href="#merch">Мерч</a>
+        <details><summary>Фестиваль</summary><div class="dropdown"><a href="#program">Программа</a><a href="#roles">Участие</a><a href="#faq">Вопросы</a></div></details>
+        <a class="nav-cta" href="#signup">Записаться</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">Фестиваль инди-игр · учебный проект</p>
+      <h1>Игры, в которые ещё никто <em>не играл</em></h1>
+      <p class="intro">Попробуй демки с необычными механиками, познакомься с авторами и расскажи им, что зацепило.</p>
+      <div class="actions"><a class="button" href="#signup">Записаться на плейтест</a><a class="button secondary" href="#games">Смотреть игры</a></div>
+    </div>
+    <div class="hero-bottom"><a href="#games">3 демоверсии</a><a href="#program">Программа с 12:00</a><a href="#roles">3 способа участия</a><button type="button" class="video-toggle" hidden>Запустить видео</button></div>
+  </div>
+</header>
+<main>
+  <section class="wrap section" id="games">
+    <p class="eyebrow">Демозона</p>
+    <h2>Выбери свою игру</h2>
+    <p class="section-intro">Три демоверсии на один вечер. Сравни жанры, посмотри, что можно сделать в каждой игре, и выбери, с чего начать.</p>
+    <div class="filters" role="group" aria-label="Фильтр по жанру" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">Все игры</button>
+      <button type="button" data-filter="puzzle" aria-pressed="false">Головоломки</button>
+      <button type="button" data-filter="adventure" aria-pressed="false">Приключения</button>
+      <button type="button" data-filter="story" aria-pressed="false">Истории</button>
+    </div>
+    <div class="games">
+      <article class="game" data-genre="puzzle">
+        <div class="game-media">
+          <img class="art orbit" src="orbit.jpg" alt="Земля в иллюминаторе станции «Заря-7»" loading="lazy">
+        </div>
+        <div class="game-copy">
+          <p class="eyebrow">Научная фантастика · головоломка</p>
+          <h3>Маяк на орбите</h3>
+          <p>Космонавт Саша прибывает на аварийную станцию «Заря-7». Обломки сходят с орбиты, и только радар станции может предсказать, где они упадут. Саша должен предупредить Землю до того, как закроется окно эвакуации. В кармане он носит фотографию семьи.</p>
+          <details class="game-details">
+            <summary>Как играется демо</summary>
+            <p>Пройди восемь задач по отсекам станции. Переключи питание, восстанови охлаждение радара и настрой приёмник, чтобы отличить живой сигнал от архивной записи.</p>
+            <p>После расчёта траектории реши, как передать прогноз на Землю. От этого зависит, успеет ли Саша к шаттлу.</p>
+          </details>
+          <a class="button" href="#signup" data-game="Маяк на орбите">Записаться на демо</a>
+        </div>
+      </article>
+      <article class="game" data-genre="adventure">
+        <div class="game-media">
+          <img class="art moss" src="moss.jpg" alt="Робот с лицом на экране в насосном отсеке" loading="lazy">
+          <span class="game-duration">10 миссий</span>
+        </div>
+        <div class="game-copy">
+          <p class="eyebrow">Приключение · головоломка</p>
+          <h3>Мох и мотор</h3>
+          <p>Маленький ремонтный робот возвращает к жизни заброшенную теплицу. Начни с насосной и доберись до её сердца через затопленные отсеки, подвесные грядки и закрытые шлюзы.</p>
+          <details class="game-details">
+            <summary>Как играется демо</summary>
+            <p>Меняй шасси на верстаке, следи за зарядом и подбирай путь под препятствия. Магнитное шасси держится на направляющих, а в поздних миссиях придётся рассчитывать порядок действий.</p>
+            <p>Миссии открываются по очереди. После прохождения можно начать следующую или переиграть текущую ради трёх ростков.</p>
+          </details>
+          <a class="button" href="#signup" data-game="Мох и мотор">Записаться на демо</a>
+        </div>
+      </article>
+      <article class="game" data-genre="story">
+        <div class="game-media">
+          <img class="art tram" src="tram.jpg" alt="Трамвай с включёнными фарами в ночном депо" loading="lazy">
+        </div>
+        <div class="game-copy">
+          <p class="eyebrow">Сюжетный хоррор · от первого лица</p>
+          <h3>Последний трамвай</h3>
+          <p>Ночью в депо ты запускаешь старый трамвай и находишь в вагоне мокрый билет со своим именем. Кондуктор говорит, что рейс до Сормовской отменили, а за окном уже появляются остановки, которых здесь быть не должно.</p>
+          <details class="game-details">
+            <summary>Как играется демо</summary>
+            <p>Сверь билет с маршрутным листом, поговори с пассажирами и выйди на Архивной за ведомостью рейса. На Северной ревизор проверит, что тебе удалось узнать.</p>
+            <p>Когда свет гаснет, присмотрись к заднему сиденью. Записи в архиве и голос по вагонной связи помогут понять, что случилось с рейсом.</p>
+          </details>
+          <a class="button" href="#signup" data-game="Последний трамвай">Записаться на демо</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="dark" id="program"><div class="wrap section">
+    <h2>Программа</h2>
+    <div class="three schedule">
+      <article><p class="eyebrow">12:00</p><h3>Свободная игра</h3><p>Начни с любой демоверсии и попробуй разные жанры.</p></article>
+      <article><p class="eyebrow">14:00</p><h3>Встреча с авторами</h3><p>Узнай, откуда взялись игровые механики и как они менялись.</p></article>
+      <article><p class="eyebrow">16:00</p><h3>Разбор прототипов</h3><p>Обсуди с командами, какие моменты сработали и где игрок теряется.</p></article>
+    </div>
+  </div></section>
+  <section class="wrap section" id="roles">
+    <h2>Как участвовать</h2>
+    <div class="three">
+      <article class="role"><h3>Игрок</h3><p>Выбери демку и поделись впечатлениями с её авторами.</p><a class="button" href="#signup" data-role="player">Записаться</a></article>
+      <article class="role"><h3>Разработчик</h3><p>Покажи свой прототип и посмотри, как с ним справляются игроки.</p><a class="button" href="#signup" data-role="developer">Подать игру</a></article>
+      <article class="role"><h3>Волонтёр</h3><p>Помоги посетителям найти демки и сориентироваться в программе.</p><a class="button" href="#signup" data-role="volunteer">Присоединиться</a></article>
+    </div>
+  </section>
+  <section class="notes"><div class="wrap section">
+    <h2>Заметки разработчиков</h2>
+    <div class="slider" role="group" aria-roledescription="слайдер" aria-label="Заметки об играх">
+      <div class="slide" aria-live="polite">
+        <article><h3>Маяк на орбите</h3><p>Удалось ли тебе отличить живой сигнал от записи? Нам интересно, по какой детали ты это понял.</p></article>
+        <article hidden><h3>Мох и мотор</h3><p>Расскажи, в каком отсеке тебе впервые пришлось вернуться к верстаку и поменять шасси.</p></article>
+        <article hidden><h3>Последний трамвай</h3><p>Какой момент заставил тебя усомниться в том, что едешь обычным ночным рейсом?</p></article>
+      </div>
+      <div class="slider-controls"><button type="button" id="prev" aria-label="Предыдущая заметка">‹</button><span id="counter">1 / 3</span><button type="button" id="next" aria-label="Следующая заметка">›</button></div>
+    </div>
+  </div></section>
+  <section class="dark" id="merch" aria-labelledby="merch-title"><div class="wrap section">
+    <h2 id="merch-title">Калькулятор мерча</h2>
+    <p class="merch-intro">Выбери сувенир, количество и оформление. Цены для примера.</p>
+    <form class="merch-calculator" id="merch-calculator">
+      <div class="merch-controls">
+        <label>Товар
+          <select name="product">
+            <option value="robot" data-price="890">Фигурка робота · 890 ₽</option>
+            <option value="tram" data-price="1290">Миниатюра трамвая · 1 290 ₽</option>
+            <option value="patch" data-price="390">Нашивка «Заря-7» · 390 ₽</option>
+            <option value="stickers" data-price="250">Стикерпак по трём играм · 250 ₽</option>
+          </select>
+        </label>
+        <label>Количество
+          <input name="quantity" type="text" inputmode="numeric" value="1" autocomplete="off" aria-describedby="merch-detail">
+        </label>
+        <label class="merch-option" data-product="robot">Покраска
+          <select name="finish">
+            <option value="0">Без покраски</option>
+            <option value="330">Ручная покраска · +330 ₽ за шт.</option>
+          </select>
+        </label>
+        <label class="merch-option merch-checkbox" data-product="tram" hidden>
+          <input name="stand" type="checkbox" value="260" disabled> Подставка с рельсами · +260 ₽ за шт.
+        </label>
+        <label class="merch-option merch-checkbox" data-product="patch" hidden>
+          <input name="velcro" type="checkbox" value="90" disabled> Крепление на липучке · +90 ₽ за шт.
+        </label>
+      </div>
+      <div class="merch-result" role="status" aria-atomic="true">
+        <p>Итого</p>
+        <strong id="merch-total">890 ₽</strong>
+        <p id="merch-detail">890 ₽ × 1 шт.</p>
+      </div>
+    </form>
+  </div></section>
+  <section class="wrap section" id="faq">
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <details><summary>Нужен ли свой ноутбук?</summary><p>По задумке фестиваля демоверсии запускаются на компьютерах в демозоне.</p></details>
+      <details><summary>Можно ли показать ранний прототип?</summary><p>Да. Достаточно короткого фрагмента, в котором уже можно попробовать основную механику.</p></details>
+      <details><summary>Куда попадает заявка?</summary><p>Это учебный сайт. Ник, роль и выбранная игра или ссылка на демо передаются организатору.</p></details>
+    </div>
+  </section>
+  <section class="dark" id="signup"><div class="wrap section signup">
+    <div><p class="eyebrow">Участие</p><h2>Запишись на плейтест</h2><p>Организатор получит ник, роль и выбранную игру или ссылку на демо.</p></div>
+    <form id="form" method="post" data-endpoint="https://formspree.io/f/mrpkzqkg"><p id="selection" class="selection" aria-live="polite" hidden></p>
+      <label>Имя или ник<input name="nickname" required maxlength="50" autocomplete="nickname"></label>
+      <label>Роль<select name="role"><option value="player">Игрок</option><option value="developer">Разработчик</option><option value="volunteer">Волонтёр</option></select></label>
+      <label id="game-field">Игра<select name="game"><option value="">Выберу позже</option><option>Маяк на орбите</option><option>Мох и мотор</option><option>Последний трамвай</option></select></label>
+      <label id="demo-field" hidden>Ссылка на демо<input name="demo" type="url" placeholder="https://…" disabled></label>
+      <button class="button" type="submit">Отправить заявку</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><span>▶</span> ПЛЕЙТЕСТ</a><p>Вымышленный фестиваль инди-игр</p></div></footer>
+</body>
+</html>
